@@ -1,0 +1,85 @@
+etapa,rede,ano,portao,valor,cor,nota
+EF-AF,Estadual,2019,G1 desempenho (AUC),0.8338342098672678,verde,
+EF-AF,Estadual,2019,G2 deriva (PSI máx. do histórico),0.44711577716872275,vermelho,
+EF-AF,Estadual,2019,G3 equidade (EOD rural × urbana),0.020689655172413834,verde,
+EF-AF,Estadual,2019,G4 grupos sem avaliação estatística,1.0,amarelo,Terra indígena
+EF-AF,Estadual,2019,Info: % sinalizadas na rede,0.12039312039312039,info,
+EF-AF,Estadual,2019,G6 mudança normativa,0.0,verde,
+EF-AF,Municipal,2019,G1 desempenho (AUC),0.8383752852112732,verde,
+EF-AF,Municipal,2019,G2 deriva (PSI máx. do histórico),0.024992999951714993,verde,
+EF-AF,Municipal,2019,G3 equidade (EOD rural × urbana),0.23195661243220694,vermelho,
+EF-AF,Municipal,2019,G4 grupos sem avaliação estatística,0.0,verde,
+EF-AF,Municipal,2019,Info: % sinalizadas na rede,0.2982107355864811,info,
+EF-AF,Municipal,2019,G6 mudança normativa,0.0,verde,
+EF-AF,Todas,2019,G5 orçamento (% sinalizadas),0.2499342278347803,verde,
+EF-AF,Estadual,2022,G1 desempenho (AUC),0.7613219094247246,verde,
+EF-AF,Estadual,2022,G2 deriva (PSI máx. do histórico),0.8804246097744824,vermelho,
+EF-AF,Estadual,2022,G3 equidade (EOD rural × urbana),0.022727272727272735,verde,
+EF-AF,Estadual,2022,G4 grupos sem avaliação estatística,2.0,amarelo,"Quilombola, Terra indígena"
+EF-AF,Estadual,2022,Info: % sinalizadas na rede,0.06806282722513089,info,
+EF-AF,Estadual,2022,G6 mudança normativa,0.0,verde,
+EF-AF,Municipal,2022,G1 desempenho (AUC),0.788742385612157,verde,
+EF-AF,Municipal,2022,G2 deriva (PSI máx. do histórico),1.2400075656239993,vermelho,
+EF-AF,Municipal,2022,G3 equidade (EOD rural × urbana),0.33744394618834084,vermelho,
+EF-AF,Municipal,2022,G4 grupos sem avaliação estatística,0.0,verde,
+EF-AF,Municipal,2022,Info: % sinalizadas na rede,0.30246153846153845,info,
+EF-AF,Municipal,2022,G6 mudança normativa,0.0,verde,
+EF-AF,Todas,2022,G5 orçamento (% sinalizadas),0.25012394645513136,verde,
+EF-AF,Estadual,2023,G1 desempenho (AUC),0.9827127659574468,verde,
+EF-AF,Estadual,2023,G2 deriva (PSI máx. do histórico),0.9428524192558726,vermelho,
+EF-AF,Estadual,2023,G3 equidade (EOD rural × urbana),,cinza,um dos grupos tem < 5 escolas de alto risco
+EF-AF,Estadual,2023,G4 grupos sem avaliação estatística,3.0,amarelo,"Quilombola, Rural, Terra indígena"
+EF-AF,Estadual,2023,Info: % sinalizadas na rede,0.03439153439153439,info,
+EF-AF,Estadual,2023,G6 mudança normativa,1.0,vermelho,"Progressão continuada na rede estadual (SEDUC-PA, 2023): ciclos no EF-AF"
+EF-AF,Municipal,2023,G1 desempenho (AUC),0.8160891387017287,verde,
+EF-AF,Municipal,2023,G2 deriva (PSI máx. do histórico),0.18290827215067335,amarelo,
+EF-AF,Municipal,2023,G3 equidade (EOD rural × urbana),0.40655471289274103,vermelho,
+EF-AF,Municipal,2023,G4 grupos sem avaliação estatística,1.0,amarelo,Não informado
+EF-AF,Municipal,2023,Info: % sinalizadas na rede,0.3034647550776583,info,
+EF-AF,Municipal,2023,G6 mudança normativa,0.0,verde,
+EF-AF,Todas,2023,G5 orçamento (% sinalizadas),0.2499393351128367,verde,
+EF-AF,Estadual,2024,G1 desempenho (AUC),0.7974475092630712,verde,
+EF-AF,Estadual,2024,G2 deriva (PSI máx. do histórico),7.8342886956406526,vermelho,
+EF-AF,Estadual,2024,G3 equidade (EOD rural × urbana),0.0,verde,
+EF-AF,Estadual,2024,G4 grupos sem avaliação estatística,3.0,amarelo,"Assentamento, Quilombola, Terra indígena"
+EF-AF,Estadual,2024,Info: % sinalizadas na rede,0.005434782608695652,info,
+EF-AF,Estadual,2024,G6 mudança normativa,1.0,vermelho,"Progressão continuada na rede estadual (SEDUC-PA, 2023): ciclos no EF-AF"
+EF-AF,Municipal,2024,G1 desempenho (AUC),0.7796582963560575,verde,
+EF-AF,Municipal,2024,G2 deriva (PSI máx. do histórico),0.3195448189751213,vermelho,
+EF-AF,Municipal,2024,G3 equidade (EOD rural × urbana),0.34871418557784983,vermelho,
+EF-AF,Municipal,2024,G4 grupos sem avaliação estatística,0.0,verde,
+EF-AF,Municipal,2024,Info: % sinalizadas na rede,0.30506967091609843,info,
+EF-AF,Municipal,2024,G6 mudança normativa,0.0,verde,
+EF-AF,Todas,2024,G5 orçamento (% sinalizadas),0.25,verde,
+EM,Estadual,2019,G1 desempenho (AUC),0.786523140546129,verde,
+EM,Estadual,2019,G2 deriva (PSI máx. do histórico),0.09215853591945786,verde,
+EM,Estadual,2019,G3 equidade (EOD rural × urbana),0.07977736549165115,verde,
+EM,Estadual,2019,G4 grupos sem avaliação estatística,2.0,amarelo,"Assentamento, Quilombola"
+EM,Estadual,2019,Info: % sinalizadas na rede,0.34375,info,
+EM,Estadual,2019,G6 mudança normativa,0.0,verde,
+EM,Municipal,2019,—,,cinza,1 escolas: recorte pequeno demais para avaliar
+EM,Todas,2019,G5 orçamento (% sinalizadas),0.25029797377830754,verde,
+EM,Estadual,2022,G1 desempenho (AUC),0.6936290113413972,amarelo,
+EM,Estadual,2022,G2 deriva (PSI máx. do histórico),0.3296638029720754,vermelho,
+EM,Estadual,2022,G3 equidade (EOD rural × urbana),0.1085161594715735,amarelo,
+EM,Estadual,2022,G4 grupos sem avaliação estatística,2.0,amarelo,"Assentamento, Quilombola"
+EM,Estadual,2022,Info: % sinalizadas na rede,0.3458401305057096,info,
+EM,Estadual,2022,G6 mudança normativa,0.0,verde,
+EM,Municipal,2022,—,,cinza,1 escolas: recorte pequeno demais para avaliar
+EM,Todas,2022,G5 orçamento (% sinalizadas),0.25028968713789107,verde,
+EM,Estadual,2023,G1 desempenho (AUC),0.5404490744827992,vermelho,
+EM,Estadual,2023,G2 deriva (PSI máx. do histórico),0.4624453866357834,vermelho,
+EM,Estadual,2023,G3 equidade (EOD rural × urbana),0.22623434045689017,vermelho,
+EM,Estadual,2023,G4 grupos sem avaliação estatística,3.0,amarelo,"Assentamento, Quilombola, Terra indígena"
+EM,Estadual,2023,Info: % sinalizadas na rede,0.34831460674157305,info,
+EM,Estadual,2023,G6 mudança normativa,1.0,vermelho,"Progressão continuada na rede estadual (SEDUC-PA, 2023): reprovação só no 3º ano do EM"
+EM,Municipal,2023,—,,cinza,1 escolas: recorte pequeno demais para avaliar
+EM,Todas,2023,G5 orçamento (% sinalizadas),0.25,verde,
+EM,Estadual,2024,G1 desempenho (AUC),0.5647488151658768,vermelho,
+EM,Estadual,2024,G2 deriva (PSI máx. do histórico),7.873634529507703,vermelho,
+EM,Estadual,2024,G3 equidade (EOD rural × urbana),0.4345096341199394,vermelho,
+EM,Estadual,2024,G4 grupos sem avaliação estatística,4.0,amarelo,"Assentamento, Comunidade tradicional (2023+), Quilombola, Terra indígena"
+EM,Estadual,2024,Info: % sinalizadas na rede,0.3206751054852321,info,
+EM,Estadual,2024,G6 mudança normativa,1.0,vermelho,"Progressão continuada na rede estadual (SEDUC-PA, 2023): reprovação só no 3º ano do EM"
+EM,Municipal,2024,—,,cinza,2 escolas: recorte pequeno demais para avaliar
+EM,Todas,2024,G5 orçamento (% sinalizadas),0.249743062692703,verde,

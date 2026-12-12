@@ -1,0 +1,18 @@
+# Versões testadas (Python 3.12.3, 11/12/2026). Reprodutibilidade: python -m pip install -r requirements.txt
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.10.0
+xgboost==3.4.1
+fairlearn==0.15.0
+shap==0.54.1
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+requests==2.34.2
+duckdb==2.0.1
+openpyxl==3.1.5
+python-calamine==0.10.0
+jupyter  # opcional: rodar o notebook localmente
+pymupdf==2.2  # só para conferir PDFs
+pytest==9.2.0

@@ -1,0 +1,42 @@
+# Catálogo de dados brutos
+
+| Base | Ano | Arquivo | MB | URL | Acesso |
+|---|---|---|---|---|---|
+| censo_escolar | 2015 | microdados_censo_escolar_2015.zip | 26.7 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2015.zip | 2026-12-11 |
+| censo_escolar | 2016 | microdados_censo_escolar_2016.zip | 26.5 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2016.zip | 2026-12-11 |
+| distorcao | 2016 | TDI_2016_ESCOLAS.zip | 33.2 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2016/TDI_2016_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2017 | microdados_censo_escolar_2017.zip | 25.7 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2017.zip | 2026-12-11 |
+| distorcao | 2017 | TDI_2017_ESCOLAS.zip | 31.4 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2017/TDI_2017_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2018 | microdados_censo_escolar_2018.zip | 26.0 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2018.zip | 2026-12-11 |
+| rendimento | 2018 | TX_REND_ESCOLAS_2018.zip | 61.7 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2018/TX_REND_ESCOLAS_2018.zip | 2026-12-11 |
+| distorcao | 2018 | TDI_2018_ESCOLAS.zip | 38.4 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2018/TDI_2018_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2019 | microdados_censo_escolar_2019.zip | 26.2 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2019.zip | 2026-12-11 |
+| rendimento | 2019 | tx_rend_escolas_2019.zip | 60.8 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2019/tx_rend_escolas_2019.zip | 2026-12-11 |
+| distorcao | 2019 | TDI_2019_ESCOLAS.zip | 29.8 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2019/TDI_2019_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2020 | microdados_censo_escolar_2020.zip | 26.0 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2020.zip | 2026-12-11 |
+| rendimento | 2020 | tx_rend_escolas_2020.zip | 65.6 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2020/tx_rend_escolas_2020.zip | 2026-12-11 |
+| distorcao | 2020 | TDI_2020_ESCOLAS.zip | 29.5 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2020/TDI_2020_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2021 | microdados_censo_escolar_2021.zip | 25.9 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2021.zip | 2026-12-11 |
+| rendimento | 2021 | tx_rend_escolas_2021.zip | 69.3 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2021/tx_rend_escolas_2021.zip | 2026-12-11 |
+| distorcao | 2021 | TDI_2021_ESCOLAS.zip | 29.2 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2021/TDI_2021_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2022 | microdados_censo_escolar_2022.zip | 26.4 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2022.zip | 2026-12-11 |
+| rendimento | 2022 | tx_rend_escolas_2022.zip | 72.3 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2022/tx_rend_escolas_2022.zip | 2026-12-11 |
+| distorcao | 2022 | TDI_2022_ESCOLAS.zip | 35.4 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2022/TDI_2022_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2023 | microdados_censo_escolar_2023.zip | 32.1 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2023.zip | 2026-12-11 |
+| rendimento | 2023 | tx_rend_escolas_2023.zip | 70.1 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2023/tx_rend_escolas_2023.zip | 2026-12-11 |
+| distorcao | 2023 | TDI_2023_ESCOLAS.zip | 35.1 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2023/TDI_2023_ESCOLAS.zip | 2026-12-11 |
+| rendimento | 2015 | tx_rendimento_escolas_2015.zip | 86.9 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2015/taxa_rendimento/tx_rendimento_escolas_2015.zip | 2026-12-11 |
+| distorcao | 2015 | tdi_escolas_2015.zip | 43.7 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2015/distorcao_idade_serie/tdi_escolas_2015.zip | 2026-12-11 |
+| rendimento | 2016 | TAXA_REND_2016_ESCOLAS.zip | 69.3 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2016/TAXA_REND_2016_ESCOLAS.zip | 2026-12-11 |
+| rendimento | 2017 | TAXA_REND_2017_ESCOLAS.zip | 62.9 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2017/TAXA_REND_2017_ESCOLAS.zip | 2026-12-11 |
+| censo_escolar | 2024 | microdados_censo_escolar_2024.zip | 33.8 | https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip | 2026-12-11 |
+| rendimento | 2024 | tx_rend_escolas_2024.zip | 69.7 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2024/tx_rend_escolas_2024.zip | 2026-12-11 |
+| distorcao | 2024 | TDI_2024_ESCOLAS.zip | 35.0 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2024/TDI_2024_ESCOLAS.zip | 2026-12-11 |
+| inse | 2019 | INSE_2019_ESCOLAS.xlsx | 9.0 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2019/nivel_socioeconomico/INSE_2019_ESCOLAS.xlsx | 2026-12-11 |
+| inse | 2021 | INSE_2021_escolas.xlsx | 9.1 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2021/nivel_socioeconomico/INSE_2021_escolas.xlsx | 2026-12-11 |
+| inse | 2023 | INSE_2023_escolas.xlsx | 8.8 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2023/nivel_socioeconomico/INSE_2023_escolas.xlsx | 2026-12-11 |
+| rendimento | 2025 | tx_rend_escolas_2025.zip | 66.9 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2025/tx_rend_escolas_2025.zip | 2026-12-11 |
+| distorcao | 2025 | TDI_2025_ESCOLAS.zip | 34.5 | https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2025/TDI_2025_ESCOLAS.zip | 2026-12-11 |
+| ideb_anos_iniciais | 2025 | divulgacao_anos_iniciais_escolas_2025.zip | 112.2 | https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_escolas_2025.zip | 2026-12-11 |
+| ideb_anos_finais | 2025 | divulgacao_anos_finais_escolas_2025.zip | 80.1 | https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_escolas_2025.zip | 2026-12-11 |
+| ideb_ensino_medio | 2025 | divulgacao_ensino_medio_escolas_2025.zip | 19.0 | https://download.inep.gov.br/ideb/resultados/divulgacao_ensino_medio_escolas_2025.zip | 2026-12-11 |

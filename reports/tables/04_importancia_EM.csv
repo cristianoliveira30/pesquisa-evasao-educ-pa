@@ -1,0 +1,32 @@
+variável,rótulo,família,SHAP médio |abs|,% do total
+t_tdi_em,distorção EM (t),Histórico de rendimento,1.2650583,25.911283
+t_aband_em,abandono EM (t),Histórico de rendimento,0.7725605,15.823804
+t_tdi_af,distorção EF-AF (t),Histórico de rendimento,0.47308797,9.689922
+t_aprov_em,aprovação EM (t),Histórico de rendimento,0.35608172,7.2933674
+QT_MAT_MED,matrículas EM,Porte e matrícula,0.32563376,6.669723
+QT_SALAS_UTILIZADAS,salas utilizadas,Porte e matrícula,0.14501716,2.9702828
+t_reprov_em,reprovação EM (t),Histórico de rendimento,0.1333478,2.7312675
+QT_TUR_BAS,turmas,Porte e matrícula,0.13168502,2.69721
+QT_DOC_BAS,docentes,Porte e matrícula,0.12490127,2.5582633
+log_pib_pc,log PIB per capita (mun.),Contexto municipal (IBGE),0.097897835,2.0051713
+pct_alfabetizados_15mais,% alfabetizados (mun.),Contexto municipal (IBGE),0.096586026,1.9783024
+t_aprov_af,aprovação EF-AF (t),Histórico de rendimento,0.093088605,1.9066672
+t_aband_af,abandono EF-AF (t),Histórico de rendimento,0.09069505,1.8576419
+pct_raca_nd,% raça não declarada,Registro (raça não declarada),0.08916674,1.8263385
+QT_MAT_BAS,matrículas educ. básica,Porte e matrícula,0.08849772,1.8126355
+pct_indigena,% indígena (mun.),Contexto municipal (IBGE),0.08639964,1.7696619
+t_reprov_af,reprovação EF-AF (t),Histórico de rendimento,0.07496616,1.5354782
+pct_quilombola,% quilombola (mun.),Contexto municipal (IBGE),0.058028437,1.188555
+pct_pop_rural,% pop. rural (mun.),Contexto municipal (IBGE),0.057085384,1.169239
+IN_QUADRA_ESPORTES,quadra,Infraestrutura,0.048658878,0.996645
+IN_ALIMENTACAO,alimentação,Infraestrutura,0.047635276,0.9756792
+densidade,densidade demográfica (mun.),Contexto municipal (IBGE),0.045074128,0.9232211
+IN_INTERNET,internet,Infraestrutura,0.044383835,0.9090823
+QT_MAT_FUND_AF,matrículas EF-AF,Porte e matrícula,0.040241666,0.8242412
+QT_MAT_FUND_AI,matrículas EF-AI,Porte e matrícula,0.028406946,0.58183914
+IN_BIBLIOTECA,biblioteca,Infraestrutura,0.027792243,0.5692486
+IN_ESGOTO_REDE_PUBLICA,esgoto da rede,Infraestrutura,0.021548213,0.44135666
+IN_LABORATORIO_INFORMATICA,lab. informática,Infraestrutura,0.018291024,0.37464195
+IN_ENERGIA_REDE_PUBLICA,energia da rede,Infraestrutura,0.00045012546,0.009219597
+IN_BANHEIRO,banheiro,Infraestrutura,0.0,0.0
+IN_AGUA_POTAVEL,água potável,Infraestrutura,0.0,0.0

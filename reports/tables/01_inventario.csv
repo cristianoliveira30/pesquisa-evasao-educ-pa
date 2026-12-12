@@ -1,0 +1,7 @@
+Base,Unidade,Anos,Linhas,Colunas
+Censo Escolar (escolas),escola-ano,2015–2024,127.844,474
+Taxas de rendimento,escola-ano,2015–2024,97.467,63
+Distorção idade-série,escola-ano,2015–2024,98.305,26
+INSE (SAEB),escola-edição,"2019, 2021, 2023",11.479,13
+IDEB (por escola),escola-etapa-edição,2015–2025 (ímpares),33.971,10
+IBGE (Censo 2022 + PIB),município,2022 (PIB 2015–2023),144,26

@@ -1,0 +1,17 @@
+etapa,rede,ano,antes_do_uso,auditoria_posterior
+EF-AF,Estadual,2019,Usar com revisão caso a caso,manter
+EF-AF,Estadual,2022,Usar com revisão caso a caso,manter
+EF-AF,Estadual,2023,SUSPENDER,manter
+EF-AF,Estadual,2024,SUSPENDER,manter
+EF-AF,Municipal,2019,Usar,aplicar mitigação
+EF-AF,Municipal,2022,Usar com revisão caso a caso,aplicar mitigação
+EF-AF,Municipal,2023,Usar com revisão reforçada,aplicar mitigação
+EF-AF,Municipal,2024,Usar com revisão caso a caso,aplicar mitigação
+EM,Estadual,2019,Usar com revisão reforçada,manter
+EM,Estadual,2022,Usar com revisão caso a caso,investigar
+EM,Estadual,2023,SUSPENDER,"re-treinar/suspender, aplicar mitigação"
+EM,Estadual,2024,SUSPENDER,"re-treinar/suspender, aplicar mitigação"
+EM,Municipal,2019,Não avaliável (recorte pequeno),Não avaliável (recorte pequeno)
+EM,Municipal,2022,Não avaliável (recorte pequeno),Não avaliável (recorte pequeno)
+EM,Municipal,2023,Não avaliável (recorte pequeno),Não avaliável (recorte pequeno)
+EM,Municipal,2024,Não avaliável (recorte pequeno),Não avaliável (recorte pequeno)

@@ -1,0 +1,10 @@
+# Dados do INEP não são versionados (baixar via scripts)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+~$*.docx

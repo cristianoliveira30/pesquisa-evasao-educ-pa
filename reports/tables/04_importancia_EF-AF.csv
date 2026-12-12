@@ -1,0 +1,32 @@
+variável,rótulo,família,SHAP médio |abs|,% do total
+t_tdi_af,distorção EF-AF (t),Histórico de rendimento,0.8997734,27.057257
+t_aband_af,abandono EF-AF (t),Histórico de rendimento,0.5324129,16.010288
+QT_MAT_FUND_AF,matrículas EF-AF,Porte e matrícula,0.31850016,9.577679
+t_aprov_af,aprovação EF-AF (t),Histórico de rendimento,0.15059891,4.5286884
+pct_alfabetizados_15mais,% alfabetizados (mun.),Contexto municipal (IBGE),0.14808446,4.453076
+densidade,densidade demográfica (mun.),Contexto municipal (IBGE),0.13117579,3.944612
+pct_indigena,% indígena (mun.),Contexto municipal (IBGE),0.10815381,3.2523136
+QT_SALAS_UTILIZADAS,salas utilizadas,Porte e matrícula,0.0861603,2.5909429
+pct_raca_nd,% raça não declarada,Registro (raça não declarada),0.0816935,2.4566207
+QT_MAT_FUND_AI,matrículas EF-AI,Porte e matrícula,0.08114793,2.4402149
+pct_pop_rural,% pop. rural (mun.),Contexto municipal (IBGE),0.07730013,2.324507
+IN_ALIMENTACAO,alimentação,Infraestrutura,0.074990235,2.2550457
+pct_quilombola,% quilombola (mun.),Contexto municipal (IBGE),0.07463952,2.2444992
+log_pib_pc,log PIB per capita (mun.),Contexto municipal (IBGE),0.073733486,2.2172537
+QT_DOC_BAS,docentes,Porte e matrícula,0.07077058,2.1281555
+t_reprov_af,reprovação EF-AF (t),Histórico de rendimento,0.07017011,2.1100986
+t_tdi_em,distorção EM (t),Histórico de rendimento,0.057298195,1.7230248
+QT_MAT_BAS,matrículas educ. básica,Porte e matrícula,0.056720115,1.7056413
+IN_ENERGIA_REDE_PUBLICA,energia da rede,Infraestrutura,0.04640985,1.3955994
+QT_TUR_BAS,turmas,Porte e matrícula,0.04437852,1.3345149
+IN_LABORATORIO_INFORMATICA,lab. informática,Infraestrutura,0.03829601,1.1516067
+IN_QUADRA_ESPORTES,quadra,Infraestrutura,0.024514908,0.73719245
+t_reprov_em,reprovação EM (t),Histórico de rendimento,0.021125162,0.63525873
+IN_BIBLIOTECA,biblioteca,Infraestrutura,0.012843524,0.38622007
+IN_INTERNET,internet,Infraestrutura,0.012150421,0.3653776
+t_aprov_em,aprovação EM (t),Histórico de rendimento,0.011386871,0.34241676
+t_aband_em,abandono EM (t),Histórico de rendimento,0.010068697,0.3027777
+QT_MAT_MED,matrículas EM,Porte e matrícula,0.007423707,0.22323969
+IN_ESGOTO_REDE_PUBLICA,esgoto da rede,Infraestrutura,0.003520986,0.10588024
+IN_BANHEIRO,banheiro,Infraestrutura,0.0,0.0
+IN_AGUA_POTAVEL,água potável,Infraestrutura,0.0,0.0

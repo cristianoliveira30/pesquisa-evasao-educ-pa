@@ -1,0 +1,7 @@
+rede,porte,n rural,n urbana,média rural,média urbana,Cliff δ,efeito
+Estadual,100+,240,1517,6.4,5.3,0.04,desprezível
+Estadual,20–49,43,50,9.9,10.2,0.03,desprezível
+Estadual,50–99,71,76,8.0,9.7,-0.07,desprezível
+Municipal,100+,2689,3031,7.4,4.4,0.31,pequeno
+Municipal,20–49,3832,40,10.5,4.4,0.32,pequeno
+Municipal,50–99,3185,112,9.1,4.1,0.37,médio
