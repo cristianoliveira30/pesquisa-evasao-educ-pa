@@ -107,6 +107,7 @@ python -m src.relatorios.r01a_abandono_2023_2024   # 01a: queda do abandono 2023
 python -m src.relatorios.r01_qualidade_dados        # 01: Análise 1, qualidade dos dados
 python -m src.relatorios.r01b_periodos_atipicos     # 01b: pandemia e regime novo isolados
 python -m src.preparar amazonia                      # rendimento das UFs da Amazônia Legal
+python -m src.preparar ufs                           # abandono do EM estadual por UF, 2021–2024 (relatório 01a)
 python -m src.relatorios.r02_desigualdades           # 02: desigualdades (Análise 2)
 python -m src.modelagem                              # treina modelos da Análise 3
 python -m src.relatorios.r03_modelagem_fairness      # 03: modelagem e fairness

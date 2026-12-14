@@ -9,6 +9,7 @@ Saídas:
   data/interim/distorcao_pa.parquet       Taxa de distorção idade-série por escola-ano
   data/interim/inse_pa.parquet            INSE por escola (SAEB 2019, 2021, 2023)
   data/interim/rendimento_amazonia_legal.parquet  Rendimento EF-AF/EM, 9 UFs da Amazônia Legal (etapa "amazonia")
+  data/interim/aband_em_estadual_uf_2021_2024.parquet  Abandono EM estadual por UF, 2021–2024 (etapa "ufs")
   data/interim/ideb_pa.parquet            IDEB por escola × etapa × edição (2015–2025, anos ímpares)
 """
 import io
@@ -140,6 +141,23 @@ def amazonia() -> None:
     _salvar(pd.concat(dfs), manter[len(ID_COLS):], "rendimento_amazonia_legal.parquet")
 
 
+def ufs() -> None:
+    """Abandono no EM da rede estadual por UF, 2021–2024 (comparação nacional do relatório 01a):
+    média das escolas e % de escolas com abandono zero."""
+    cols = ID_COLS + [f"TX_{m}_{e}" for m in ("APROV", "REPROV", "ABAND") for e in ETAPAS_REND]
+    linhas = []
+    for ano in range(2021, 2025):
+        df = _ler_planilha("rendimento", ano, 3 * len(ETAPAS_REND))
+        df.columns = cols
+        df["TX_ABAND_MED"] = pd.to_numeric(df["TX_ABAND_MED"], errors="coerce")
+        df = df[(df["NO_DEPENDENCIA"] == "Estadual") & df["TX_ABAND_MED"].notna()]
+        g = df.groupby("SG_UF")["TX_ABAND_MED"]
+        linhas.append(pd.DataFrame({"media": g.mean().round(1), "pct_zero": (100 * g.apply(lambda x: (x == 0).mean())).round(1),
+                                    "ano": ano}).reset_index())
+        print(f"ufs {ano}: {len(df)} escolas estaduais com EM")
+    pd.concat(linhas, ignore_index=True).to_parquet(DATA_INTERIM / "aband_em_estadual_uf_2021_2024.parquet", index=False)
+
+
 def ideb() -> None:
     """IDEB por escola (série 2005–2025 no arquivo de 2025) -> formato longo escola × etapa × edição (PA, 2015+)."""
     import re
@@ -194,3 +212,5 @@ if __name__ == "__main__":
         ideb()
     if "amazonia" in etapas:
         amazonia()
+    if "ufs" in etapas:
+        ufs()

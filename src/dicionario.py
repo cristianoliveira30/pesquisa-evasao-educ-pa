@@ -91,6 +91,9 @@ MANUAL = {
     ("ibge_municipios_pa", "pct_quilombola"): ("% de pessoas quilombolas (tabela 9578; '-' = 0)", "real", "%", IBGE),
     ("ibge_municipios_pa", "pct_indigena"): ("% de pessoas indígenas sobre a pop. residente (tabela 9718)", "real", "%", IBGE),
     ("ibge_municipios_pa", "pct_alfabetizados_15mais"): ("% alfabetizados, 15 anos ou mais (tabela 9542)", "real", "%", IBGE),
+    ("ibge_municipios_pa", "vuln_mun_indice"): ("Índice de vulnerabilidade municipal: média dos z-scores de % rural, "
+                                                 "−alfabetização e −log(PIB per capita)", "real", "desvios-padrão", DERIV),
+    ("ibge_municipios_pa", "vuln_mun"): ("Tercil do índice de vulnerabilidade (T1 menor … T3 maior)", "texto", "categoria", DERIV),
     ("ibge_municipios_pa", "pib_per_capita_2022"): ("PIB 2022 / população 2022", "real", "R$", DERIV + " (IBGE 5938 e 4714)"),
 }
 for a in range(2015, 2024):

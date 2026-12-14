@@ -1,8 +1,8 @@
 """Relatório 01a: investigação da queda do abandono em 2023–2024 (Pará).
 
 Uso: python -m src.relatorios.r01a_abandono_2023_2024
-Requer data/interim/*.parquet (src.preparar) e
-data/interim/aband_em_estadual_uf_2021_2024.parquet (gerado por esta investigação).
+Requer data/interim/*.parquet (src.preparar), incluindo
+data/interim/aband_em_estadual_uf_2021_2024.parquet (python -m src.preparar ufs).
 """
 import duckdb
 import matplotlib.pyplot as plt

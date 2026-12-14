@@ -182,8 +182,8 @@ Padrão `TX_{APROV|REPROV|ABAND}_{etapa}`. Etapas por série (`FUN_01`..`FUN_09`
 | `raca_indigena_5a19` | % de cor/raça indigena na população de 5–19 anos, Censo 2022 (tabela 9606). Usado para estimar a composição das matrículas sem declaração | % | 2022 (Censo) / ver nome | 0.0 | IBGE, API SIDRA |
 | `raca_parda_5a19` | % de cor/raça parda na população de 5–19 anos, Censo 2022 (tabela 9606). Usado para estimar a composição das matrículas sem declaração | % | 2022 (Censo) / ver nome | 0.0 | IBGE, API SIDRA |
 | `raca_preta_5a19` | % de cor/raça preta na população de 5–19 anos, Censo 2022 (tabela 9606). Usado para estimar a composição das matrículas sem declaração | % | 2022 (Censo) / ver nome | 0.0 | IBGE, API SIDRA |
-| `vuln_mun_indice` | (a documentar) |  | 2022 (Censo) / ver nome | 0.0 |  |
-| `vuln_mun` | (a documentar) |  | 2022 (Censo) / ver nome | 0.0 |  |
+| `vuln_mun_indice` | Índice de vulnerabilidade municipal: média dos z-scores de % rural, −alfabetização e −log(PIB per capita) | desvios-padrão | 2022 (Censo) / ver nome | 0.0 | Derivada neste projeto |
+| `vuln_mun` | Tercil do índice de vulnerabilidade (T1 menor … T3 maior) | categoria | 2022 (Censo) / ver nome | 0.0 | Derivada neste projeto |
 
 ## `censo_escolas_pa` (escola × ano): variáveis usadas no projeto (29 de 474)
 
