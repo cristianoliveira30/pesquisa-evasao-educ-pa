@@ -7,7 +7,7 @@ import duckdb
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.config import (ANOS_DESFECHO, DATA_INTERIM, DATA_PROCESSED, FIGURES, ROOT, ROTULO_PRIVADA, TABLES)
+from src.config import (ANOS_DESFECHO, DATA_INTERIM, DATA_PROCESSED, FIGURES, ROOT, TABLES)
 from src.relatorios.formato import colunas_pct, n_pct
 from src.relatorios.pdf import Relatorio
 

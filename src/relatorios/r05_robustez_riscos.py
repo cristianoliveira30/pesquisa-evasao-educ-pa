@@ -12,12 +12,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from fairlearn.postprocessing import ThresholdOptimizer
-from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.metrics import roc_auc_score
 
 from src import modelagem as M
 from src.config import FIGURES, ROOT, SEED, TABLES
 from src.relatorios.formato import milhar, n_pct
+from src.mitigacao import Float64, psi
 from src.relatorios.pdf import Relatorio
 
 SAIDA = ROOT / "reports" / "pdf" / "05_robustez_riscos.pdf"
@@ -53,18 +53,6 @@ def janela(base, etapa):
     return pd.DataFrame(linhas)
 
 
-def psi(ref, atual, bins=10):
-    """Population Stability Index: < 0,10 estável; 0,10–0,25 moderado; > 0,25 deriva forte."""
-    ref, atual = ref.dropna(), atual.dropna()
-    if ref.nunique() < 3 or len(atual) < 30:
-        return np.nan
-    cortes = np.unique(np.quantile(ref, np.linspace(0, 1, bins + 1)))
-    cortes[0], cortes[-1] = -np.inf, np.inf
-    r = np.histogram(ref, cortes)[0] / len(ref) + 1e-4
-    a = np.histogram(atual, cortes)[0] / len(atual) + 1e-4
-    return float(((a - r) * np.log(a / r)).sum())
-
-
 def deriva(base):
     d = base[base.ano_desfecho.notna()]
     ref = d[d.ano_desfecho.isin([2016, 2017, 2018])]
@@ -79,19 +67,6 @@ def deriva(base):
 
 
 # ------------------------------------------------------------------ 2. mitigação
-class Float64(ClassifierMixin, BaseEstimator):
-    """fairlearn 0.15 + pandas 3 falham com escores float32 do XGBoost; devolve float64."""
-    def __init__(self, pipe=None):
-        self.pipe = pipe
-        self.classes_ = np.array([0, 1])
-
-    def fit(self, *a, **k):
-        return self
-
-    def predict_proba(self, X):
-        return self.pipe.predict_proba(X).astype("float64")
-
-
 def mitigacao(base, etapa, sens="localizacao"):
     d = M.rotular(base, etapa)
     tr, va = d[d.ano_desfecho.isin([2016, 2017])], d[d.ano_desfecho == 2018]
@@ -222,7 +197,6 @@ def fig_mitig(g):
 
 def fig_matriz(t):
     fig, ax = plt.subplots(figsize=(7, 4.6))
-    z = np.add.outer(np.arange(1, 6), np.arange(1, 6))
     ax.imshow(np.outer(np.arange(1, 6), np.arange(1, 6)), cmap="RdYlGn_r", origin="lower", alpha=.55,
               extent=(.5, 5.5, .5, 5.5), vmin=1, vmax=25)
     for (p, i), s in t.groupby(["prob", "impacto"]):

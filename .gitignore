@@ -8,3 +8,7 @@ __pycache__/
 .venv/
 *.pyc
 ~$*.docx
+
+# Modelos treinados: regerados por python -m src.modelagem (até 80 MB cada; GitHub recusa > 100 MB)
+models/*
+!models/.gitkeep

@@ -15,7 +15,7 @@ from sklearn.metrics import roc_auc_score
 
 from src import modelagem as M
 from src.config import TABLES
-from src.relatorios.r05_robustez_riscos import psi
+from src.mitigacao import psi
 
 NORMAIS = [2016, 2017, 2018, 2019, 2022]
 REDES = ["Estadual", "Municipal"]

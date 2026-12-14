@@ -27,13 +27,11 @@ import pandas as pd
 from fairlearn.postprocessing import ThresholdOptimizer
 from fairlearn.reductions import ExponentiatedGradient, TruePositiveRateParity
 from sklearn.metrics import roc_auc_score
-from xgboost import XGBClassifier
 
 from src import modelagem as M
 from src.config import FIGURES, ROOT, SEED, TABLES
-from src.relatorios.formato import milhar, n_pct
 from src.relatorios.pdf import Relatorio
-from src.relatorios.r05_robustez_riscos import Float64
+from src.mitigacao import Float64, limiares_orcamento, xgb
 
 SAIDA = ROOT / "reports" / "pdf" / "07_fase2_mitigacao.pdf"
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
@@ -48,11 +46,6 @@ NOMES = {"E0": "E0 Base (top 25%)", "E1": "E1 Reponderação", "E2": "E2 Atribut
 CORES = dict(zip(NOMES, ["#252525", "#6baed6", "#9e9ac8", "#fd8d3c", "#e6550d", "#31a354", "#a1d99b"]))
 
 
-def xgb(n=400):
-    return XGBClassifier(n_estimators=n, max_depth=4, learning_rate=0.05, subsample=.8, colsample_bytree=.8,
-                         eval_metric="logloss", n_jobs=-1, random_state=SEED)
-
-
 def reponderar(d):
     """Kamiran & Calders: cada combinação grupo × rótulo pesa como se grupo e rótulo fossem independentes."""
     pg = d[SENS].value_counts(normalize=True)
@@ -61,31 +54,31 @@ def reponderar(d):
     return d.apply(lambda r: pg[r[SENS]] * py[r.alvo] / pgy[(r[SENS], r.alvo)], axis=1).values
 
 
-def limiares_orcamento(score_v, y_v, g_v, taxa=.25):
-    """E5: escolhe um TPR-alvo comum t e, por grupo, o limiar que dá TPR = t na validação;
-    t é ajustado por bissecção para que o total sinalizado na validação seja `taxa`."""
-    grupos = np.unique(g_v)
-
-    def lim(t):
-        out = {}
-        for g in grupos:
-            sp = np.sort(score_v[(g_v == g) & (y_v == 1)])
-            out[g] = sp[int(np.clip(np.floor((1 - t) * len(sp)), 0, len(sp) - 1))] if len(sp) else np.inf
-        return out
-
-    lo, hi = 0.0, 1.0
-    for _ in range(40):
-        t = (lo + hi) / 2
-        th = lim(t)
-        sel = np.mean([s >= th[g] for s, g in zip(score_v, g_v)])
-        lo, hi = (t, hi) if sel < taxa else (lo, t)
-    return lim((lo + hi) / 2)
-
-
 def cota(score, anos, grupos, taxa=.25):
     s = pd.DataFrame({"s": score, "a": anos.values, "g": grupos.values})
     q = s.groupby(["a", "g"]).s.transform(lambda x: x.quantile(1 - taxa))
     return (s.s > q).astype(int).values
+
+
+def sementes(base, etapa="EF-AF", seeds=(1, 2, 3, 4, 5)):
+    """Robustez da reponderação (E1) à semente do XGBoost: EOD rural × urbana da base e de E1 por semente e ano."""
+    d = M.rotular(base, etapa)
+    tr = d[d.ano_desfecho.isin(TREINO)]
+    w = reponderar(tr)
+    linhas = []
+    for seed in seeds:
+        for nome, peso in [("E0", None), ("E1", w)]:
+            est = xgb()
+            est.set_params(random_state=seed)
+            pipe = M.pipeline(est, False)
+            pipe.fit(tr, tr.alvo) if peso is None else pipe.fit(tr, tr.alvo, mod__sample_weight=peso)
+            for ano in TESTES:
+                te = d[d.ano_desfecho == ano]
+                p = M.decidir(pipe.predict_proba(te)[:, 1], te.ano_desfecho)
+                y, g = te.alvo.values, te[SENS].values
+                tpr = {k: p[(g == k) & (y == 1)].mean() for k in ["Rural", "Urbana"]}
+                linhas.append(dict(semente=seed, estrategia=nome, ano=ano, eod=abs(tpr["Rural"] - tpr["Urbana"])))
+    return pd.DataFrame(linhas)
 
 
 def estrategias(base, etapa):
@@ -229,6 +222,9 @@ def main():
         print(et, "ok")
     t, g = pd.concat(res), pd.concat(grp)
     t.to_csv(TABLES / "07_estrategias.csv", index=False)
+    sm = sementes(base)
+    sm.to_csv(TABLES / "07_sementes.csv", index=False)
+    faixa = lambda k, a: (lambda v: f"{f2(v.min())}–{f2(v.max())}")(sm[(sm.estrategia == k) & (sm.ano == a)].eod)
     g.to_csv(TABLES / "07_estrategias_grupos.csv", index=False)
 
     x = t[(t.etapa == "EF-AF") & (t.ano == 2019)].set_index("estratégia")
@@ -262,8 +258,9 @@ def main():
         f"{f2(x.loc['E1', 'precisão'])}). Ela também reduz o EOD por rede ({f2(x.loc['E0', 'EOD Rede'])} → "
         f"{f2(x.loc['E1', 'EOD Rede'])}). Vantagem: usa o grupo só no TREINO, não na decisão.",
         f"Em 2022 a reponderação perde parte do efeito: EOD {eod(x22, 'E1')} (base {eod(x22, 'E0')}). Repetido com "
-        "5 sementes do XGBoost, o padrão se mantém: EOD 0,00–0,08 em 2019 e 0,15–0,21 em 2022, contra 0,29–0,34 "
-        "da base (verificação registrada em docs/decisoes.md).",
+        f"{sm.semente.nunique()} sementes do XGBoost, o padrão se mantém: EOD de E1 {faixa('E1', 2019)} em 2019 e "
+        f"{faixa('E1', 2022)} em 2022, contra {faixa('E0', 2019)} e {faixa('E0', 2022)} da base "
+        "(reports/tables/07_sementes.csv).",
         f"Limiares por grupo com orçamento (E5) chegam a EOD {eod(x, 'E5')} em 2019 e {eod(x22, 'E5')} em 2022, mas "
         f"os limiares fixados em 2018 não preservam o orçamento: sinalizam {x.loc['E5', 'sinalizadas']:.0%} em 2019 e "
         f"só {x22.loc['E5', 'sinalizadas']:.0%} em 2022 (recall {f2(x22.loc['E5', 'recall'])}). Precisariam ser "

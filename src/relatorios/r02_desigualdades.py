@@ -19,7 +19,7 @@ from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
 from src.config import (ANOS_DESFECHO, DATA_INTERIM, FIGURES, ROOT, ROTULO_PRIVADA, SEED, TABLES)
-from src.relatorios.formato import colunas_pct, milhar, n_pct
+from src.relatorios.formato import milhar, n_pct
 from src.relatorios.pdf import Relatorio
 
 SAIDA = ROOT / "reports" / "pdf" / "02_desigualdades.pdf"

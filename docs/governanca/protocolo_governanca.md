@@ -1,6 +1,6 @@
 # Protocolo de governança algorítmica: modelos de risco de abandono escolar (Pará)
 
-**Versão 0.1 (rascunho, 11/12/2026).** Fase 3 da Prática B.
+**Versão 0.1 (rascunho, 11/12/2026).** Fase 3 da Prática B. Os valores numéricos atualizados estão no model card e nos relatórios gerados, não neste texto: assim o protocolo não envelhece quando os dados são refeitos.
 
 Este protocolo vale para qualquer modelo que priorize escolas por risco de abandono com dados públicos do INEP e do IBGE. Cada exigência vem de uma evidência das Análises 1–5 e da Fase 2. A referência entre colchetes indica o relatório (por exemplo, [A3] é o relatório 03 e [F2] é a Fase 2, relatórios 07 e 07b).
 
@@ -39,17 +39,17 @@ O modelo passa por portões a cada ciclo anual. Os limites estão em `src/govern
 
 | Portão | Medida | Verde | Amarelo | Vermelho | Ação se vermelho | Evidência |
 |---|---|---|---|---|---|---|
-| **G6 Mudança normativa** | Registro de mudanças de regra (progressão, calendário, sistema de registro) por etapa × rede | Nenhuma | — | Mudança vigente | **Suspender** o modelo nesse recorte até que haja dados do novo regime | O EM estadual teve AUC 0,55 em 2023 [A5] |
-| **G2 Deriva** | PSI das variáveis de histórico em relação à referência, por etapa × rede | ≤ 0,10 | ≤ 0,25 | > 0,25 | Usar só com revisão caso a caso; auditoria posterior prioritária | PSI > 6 no abandono do EM estadual em 2024 [A5] |
-| **G4 Grupos pequenos** | Grupos (localização, localização diferenciada) com < 5 escolas de alto risco | Nenhum | Algum | — | Avaliação **qualitativa** com as comunidades; nada automático nesses grupos | Quilombola: n = 91 escolas e 27 de alto risco em 2019 [A3, F2] |
-| **G5 Orçamento** | % de escolas sinalizadas na etapa | 25% ± 3 p.p. | ± 6 p.p. | Fora disso | Recalcular a regra de decisão | Limiares fixos caíram para 16–17% de escolas sinalizadas [F2] |
+| **G6 Mudança normativa** | Registro de mudanças de regra (progressão, calendário, sistema de registro) por etapa × rede | Nenhuma | — | Mudança vigente | **Suspender** o modelo nesse recorte até que haja dados do novo regime | Queda da AUC do EM estadual em 2023 [A5; model card] |
+| **G2 Deriva** | PSI das variáveis de histórico em relação à referência, por etapa × rede | ≤ 0,10 | ≤ 0,25 | > 0,25 | Usar só com revisão caso a caso; auditoria posterior prioritária | Deriva forte do histórico estadual em 2023–24 [A5; relatório 08] |
+| **G4 Grupos pequenos** | Grupos (localização, localização diferenciada) com < 5 escolas de alto risco | Nenhum | Algum | — | Avaliação **qualitativa** com as comunidades; nada automático nesses grupos | Quilombola e terra indígena com poucas escolas de alto risco [A3, F2] |
+| **G5 Orçamento** | % de escolas sinalizadas na etapa | 25% ± 3 p.p. | ± 6 p.p. | Fora disso | Recalcular a regra de decisão | Limiares fixos perderam o orçamento [F2, relatório 07b] |
 
 ### 3.2 Depois do uso (ex post): auditoria quando o desfecho é publicado (cerca de 1 ano depois)
 
 | Portão | Medida | Verde | Amarelo | Vermelho | Ação se vermelho | Evidência |
 |---|---|---|---|---|---|---|
-| **G1 Desempenho** | AUC por etapa × rede | ≥ 0,75 | ≥ 0,65 | < 0,65 | Re-treinar ou suspender no ciclo seguinte | AUC 0,82–0,86 em anos normais; 0,36 na pandemia [A5] |
-| **G3 Equidade** | EOD rural × urbana (com IC 95%), mais as demais dimensões publicadas | ≤ 0,10 | ≤ 0,20 | > 0,20 | Aplicar mitigação aprovada pelo comitê (seção 4) | EOD 0,23–0,41 sem mitigação [A3, A5] |
+| **G1 Desempenho** | AUC por etapa × rede | ≥ 0,75 | ≥ 0,65 | < 0,65 | Re-treinar ou suspender no ciclo seguinte | Queda forte na pandemia e no regime novo [A5; model card] |
+| **G3 Equidade** | EOD rural × urbana (com IC 95%), mais as demais dimensões publicadas | ≤ 0,10 | ≤ 0,20 | > 0,20 | Aplicar mitigação aprovada pelo comitê (seção 4) | EOD acima de 0,20 sem mitigação [A3, A5] |
 
 **Por que dois momentos.** AUC e EOD dependem do desfecho, que só é conhecido um ano depois. Antes do uso, só é possível verificar mudanças de regra, deriva dos dados e tamanho dos grupos. Um protocolo que exige "AUC verde antes de usar" não pode ser cumprido na prática.
 
@@ -58,14 +58,14 @@ O modelo passa por portões a cada ciclo anual. Os limites estão em `src/govern
 Com base na Fase 2 [F2]:
 
 1. **Padrão:** regra de decisão por **fração por grupo, recalculada a cada ciclo** (estratégia E5q).
-   - Foi a mais estável no tempo: EOD de 0,02 a 0,06 em 2022–24, mantendo o orçamento de 25%.
+   - Foi a mais estável no tempo, mantendo o orçamento de 25% (valores no model card e no relatório 07b).
    - Exige usar a localização na decisão. Para escolas, esse dado é público e o critério é territorial. A regra deve ser publicada.
 2. **Alternativa, sem usar o grupo na decisão:** reponderação no treino (E1).
-   - Reduziu o EOD de 0,33 para 0,03 em 2019, mas perde efeito com o tempo (0,28 em 2024).
+   - Teve a maior redução de disparidade em 2019, mas perde efeito com o tempo (relatórios 07 e 07b).
    - Exige re-treino anual.
 3. **Não usar:**
    - cota igual por grupo (E6), que inverteu a disparidade;
-   - remoção de atributos sensíveis como "solução", porque o modelo os reconstrói (AUC de 0,98) [A4];
+   - remoção de atributos sensíveis como "solução", porque o modelo os reconstrói [A4];
    - limiares de escore fixos, que perdem o orçamento.
 4. **Interseccionalidade:** auditar o cruzamento localização × localização diferenciada sempre. Mitigar o cruzamento só quando todos os grupos tiverem pelo menos 5 escolas de alto risco por ano. Abaixo disso, aplicar o portão G4.
 5. **Limite:** nenhuma mitigação recupera o abandono que sobe sem aviso (falsos negativos urbanos) [A4]. É recomendado um sinal complementar, como a queda de frequência no ano corrente.

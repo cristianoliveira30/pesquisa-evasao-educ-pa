@@ -146,10 +146,14 @@ def main():
         pv = dd.pivot_table(index=["etapa", "rede"], columns="ano", values=col, aggfunc="first").reset_index()
         pv.columns = [str(c) for c in pv.columns]
         r.tabela(pv, tit, fonte=6.2)
+    faixa = lambda et, rede, portao, anos: (lambda v: f"{f2(v.min())}–{f2(v.max())}")(
+        m[(m.etapa == et) & (m.rede == rede) & m.portao.str.startswith(portao) & m.ano.isin(anos)].valor)
     r.itens(["O protocolo teria suspendido o modelo para a rede estadual a partir de 2023 (G6), antes de qualquer "
-             "dado novo, exatamente onde a AUC do EM caiu para ~0,55 (portão G1 vermelho na auditoria).",
+             f"dado novo, exatamente onde a AUC do EM caiu para {faixa('EM', 'Estadual', 'G1', [2023, 2024])} "
+             "em 2023–24 (portão G1 vermelho na auditoria).",
              "Na rede municipal do EF-AF (a maior parte das escolas), o modelo pode ser usado, mas a auditoria "
-             "pede mitigação em todos os anos (G3 vermelho): sem ela, o EOD rural × urbana fica em 0,23–0,41.",
+             "pede mitigação em todos os anos (G3 vermelho): sem ela, o EOD rural × urbana fica em "
+             f"{faixa('EF-AF', 'Municipal', 'G3', m.ano.unique())}.",
              "A deriva (G2) aparece já na pandemia (2022, features de 2021): o protocolo pede revisão caso a caso "
              "nesses anos, em vez de uso automático.",
              "Grupos com poucas escolas de alto risco (G4) aparecem todos os anos na rede estadual: ali a avaliação "
@@ -182,8 +186,11 @@ def main():
     r.itens(["Os limites dos portões (0,75; 0,10; 0,25 etc.) são convenções fundamentadas nas evidências, não "
              "normas: devem ser revistos pelo comitê e registrados.",
              "O protocolo não substitui avaliação jurídica nem consulta às comunidades; indica onde elas são necessárias.",
-             "O monitor simula o uso com o modelo base (sem mitigação); com a mitigação E5q, o portão G3 do EF-AF "
-             "municipal tenderia a verde (relatório 07b).",
+             f"O monitor simula o uso com o modelo base (sem mitigação). Com a mitigação E5q, o EOD do EF-AF inteiro "
+             f"caiu para {f2(min(t7.loc[(E5q, a), 'EOD localização'] for a in (2022, 2023, 2024)))}–{f2(max(t7.loc[(E5q, a), 'EOD localização'] for a in (2022, 2023, 2024)))} "
+             "em 2022–24 (relatório 07b); o efeito só na rede municipal não foi medido.",
+             "O portão G5 (orçamento) fica sempre verde aqui, porque a decisão 'top 25%' fixa 25% por construção. "
+             "Ele só testa algo quando a regra é por grupo (E5/E5q), cujo orçamento pode escorregar.",
              "Não foi testado em operação real: não há dados de efeito das ações de apoio sobre o abandono."])
     r.salvar()
     print(f"PDF: {SAIDA}\nModel card: {CARD}")

@@ -21,7 +21,8 @@ from src import modelagem as M
 from src.config import FIGURES, ROOT, TABLES
 from src.relatorios.formato import milhar, n_pct
 from src.relatorios.pdf import Relatorio
-from src.relatorios.r07_fase2_mitigacao import TREINO, VALID, limiares_orcamento, xgb
+from src.mitigacao import limiares_orcamento, xgb
+from src.relatorios.r07_fase2_mitigacao import TREINO, VALID
 
 SAIDA = ROOT / "reports" / "pdf" / "07b_fase2_testes.pdf"
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
@@ -112,6 +113,8 @@ def main():
         TABLES / "07b_fracoes.csv", index=False)
 
     T = t.set_index(["estratégia", "ano"])
+    n_urb = int(va[va.localizacao == "Urbana"].alvo.sum())
+    n_quil = int(g[(g.ano == 2019) & (g.estrategia == "E0 Base") & (g.g == "Rural · quilombola")].positivos.sum())
     v = lambda k, a, c: T.loc[(k, a), c]
     E0, E1, E5, E5q = "E0 Base", "E1 Reponderação (localização)", "E5 Limiares fixos de 2018", \
         "E5q Frações por grupo, recalculadas no ano"
@@ -182,14 +185,14 @@ def main():
         f"{f2(v(E0, 2024, 'EOD localização'))} da base. A reponderação (E1) perde efeito com o tempo "
         f"({f2(v(E1, 2019, 'EOD localização'))} → {f2(v(E1, 2024, 'EOD localização'))}).",
         f"Em 2019, porém, E5q passa do ponto: detecta {f2(v(E5q, 2019, 'TPR urbana'))} das urbanas e "
-        f"{f2(v(E5q, 2019, 'TPR rural'))} das rurais (EOD {f2(v(E5q, 2019, 'EOD localização'))}). Com só ~80 escolas "
-        "urbanas de alto risco por ano, a fração urbana é estimada com pouca precisão.",
+        f"{f2(v(E5q, 2019, 'TPR rural'))} das rurais (EOD {f2(v(E5q, 2019, 'EOD localização'))}). Com só {n_urb} escolas "
+        "urbanas de alto risco na validação (2018), a fração urbana é estimada com pouca precisão.",
         "Atenção: o EF-AF é quase todo municipal, e o regime novo atinge a rede estadual. A estabilidade em 2023–24 "
         "não vale para o EM, onde o modelo inteiro quebra (relatório 05).",
         f"Interseccional (2019): EOD cruzado da base {f2(v(E0, 2019, 'EOD cruzado'))}. Proteger só a localização (E1) "
         f"leva a {f2(v(E1, 2019, 'EOD cruzado'))}; reponderação cruzada (E1x) a {f2(v(E1x, 2019, 'EOD cruzado'))}; "
         f"frações cruzadas (E5qx) a {f2(v(E5qx, 2019, 'EOD cruzado'))} (2022: {f2(v(E5qx, 2022, 'EOD cruzado'))}). "
-        "Mas E5qx sobre-detecta o grupo quilombola (27 escolas de alto risco em 2019): resultado instável.",
+        f"Mas E5qx sobre-detecta o grupo quilombola ({n_quil} escolas de alto risco em 2019): resultado instável.",
         "Proteger só rural × urbana deixa disparidade dentro do rural (terra indígena e quilombola abaixo de "
         "assentamento e 'sem diferenciação' na base e em E1, Figura 2)."])
 
